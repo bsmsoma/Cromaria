@@ -16,6 +16,20 @@ public class VidaJogador : MonoBehaviour
     public GameObject painelGameOver;
     private bool morreu = false;
 
+    void Awake()
+    {
+        // Se esqueceu de arrastar no Inspector, procura automaticamente
+        if (painelGameOver == null)
+        {
+            Canvas canvas = FindFirstObjectByType<Canvas>();
+            if (canvas != null)
+            {
+                Transform t = canvas.transform.Find("PainelGameOver");
+                if (t != null) painelGameOver = t.gameObject;
+            }
+        }
+    }
+
     void Start()
     {
         Time.timeScale = 1f;
@@ -25,6 +39,10 @@ public class VidaJogador : MonoBehaviour
         if (painelGameOver != null)
         {
             painelGameOver.SetActive(false);
+        }
+        else
+        {
+            Debug.LogWarning("VidaJogador: PainelGameOver não foi atribuído e não foi encontrado no Canvas!");
         }
     }
 
@@ -36,6 +54,8 @@ public class VidaJogador : MonoBehaviour
         proximoDano = Time.time + tempoInvencivel;
         vidaAtual -= quantidade;
         if (vidaAtual < 0) vidaAtual = 0;
+
+        Debug.Log($"[VidaJogador] Tomou {quantidade} de dano! Vida restante: {vidaAtual}");
 
         // Pisca vermelho igual ao script do professor
         if (spriteRenderer != null)
@@ -62,6 +82,7 @@ public class VidaJogador : MonoBehaviour
     {
         morreu = true;
         Time.timeScale = 0f;
+        Debug.Log("[VidaJogador] GAME OVER! O jogador morreu.");
 
         if (painelGameOver != null)
         {

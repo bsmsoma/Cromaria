@@ -13,6 +13,31 @@ public class HUDJogador : MonoBehaviour
     public Image iconeTinta;
     public TMP_Text textoTinta;
 
+    void Awake()
+    {
+        // Se esqueceu de arrastar no Inspector, busca automaticamente na cena
+        if (controleJogador == null) controleJogador = FindFirstObjectByType<ControleJogador>();
+        if (vidaJogador == null) vidaJogador = FindFirstObjectByType<VidaJogador>();
+
+        if (textoVida == null)
+        {
+            Transform t = transform.Find("TextoVida");
+            if (t != null) textoVida = t.GetComponent<TMP_Text>();
+        }
+
+        if (iconeTinta == null)
+        {
+            Transform t = transform.Find("IconeTinta");
+            if (t != null) iconeTinta = t.GetComponent<Image>();
+        }
+
+        if (textoTinta == null)
+        {
+            Transform t = transform.Find("TextoTinta");
+            if (t != null) textoTinta = t.GetComponent<TMP_Text>();
+        }
+    }
+
     void Update()
     {
         if (vidaJogador != null && textoVida != null)
