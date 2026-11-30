@@ -9,12 +9,10 @@ public enum InkColor
 
 public static class RegrasTinta
 {
-    // Vermelho vence Verde | Verde vence Azul | Azul vence Vermelho
+    // O monstro só é ferido por tinta da mesma cor que ele
     public static bool Vence(InkColor corAtaque, InkColor corAlvo)
     {
-        return (corAtaque == InkColor.Vermelho && corAlvo == InkColor.Verde)
-            || (corAtaque == InkColor.Verde && corAlvo == InkColor.Azul)
-            || (corAtaque == InkColor.Azul && corAlvo == InkColor.Vermelho);
+        return corAtaque == corAlvo;
     }
 
     public static Color ParaCorUnity(InkColor tinta)

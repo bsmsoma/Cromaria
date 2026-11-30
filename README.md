@@ -8,14 +8,14 @@
 
 O mundo de **Cromaria** era mantido vivo por lanternas mágicas que espalhavam luz e cor por todas as regiões. No entanto, uma névoa sombria apagou essas lanternas e, da tinta que escorreu delas, nasceram criaturas que agora guardam cada área e mantêm o mundo na penumbra.
 
-Neste jogo, você assume o papel de um aventureiro que precisa enfrentar essas criaturas. O grande diferencial do combate está na estratégia rápida: **cada monstro possui uma cor específica e só pode ser derrotado por uma tinta de cor diferente da sua**. Ao eliminar os inimigos e coletar suas orbes, você reativa os portais, reacende as lanternas e restaura a saturação e a vida de cada região.
+Neste jogo, você assume o papel de um aventureiro que precisa enfrentar essas criaturas. O grande diferencial do combate está na estratégia rápida: **cada monstro possui uma cor específica e só pode ser derrotado por uma tinta da mesma cor**. Ao eliminar os inimigos e coletar suas orbes, você reativa os portais, reacende as lanternas e restaura a saturação e a vida de cada região.
 
 ---
 
 ## 🎮 Características e Mecânicas Principais
 
 * **Identidade Visual Dinâmica:** Forte contraste entre luz e sombra. Cada fase começa escura e dessaturada, ganhando cores vibrantes conforme o jogador avança e conclui os objetivos.
-* **Combate Cromático:** Ataques direcionados com base no último movimento do personagem. O jogador precisa alternar e escolher a cor de tinta certa para ferir cada tipo de inimigo.
+* **Combate Cromático:** Ataques direcionados com base no último movimento do personagem. O jogador precisa alternar para a tinta da mesma cor do inimigo para conseguir feri-lo; tintas de outras cores não causam dano.
 * **Exploração e Progressão:** 
   * Movimentação fluida em 4 direções (Cima, Baixo, Esquerda, Direita) com sistema de colisão.
   * Inimigos com padrões de patrulha que causam dano por contato e dropam **1 Orbe** ao serem derrotados.
