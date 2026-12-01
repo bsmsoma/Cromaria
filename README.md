@@ -1,83 +1,162 @@
-# 🎨 Cromaria
+# 🎨 Cromaria — Game Design Document
 
-> Um jogo de ação e aventura 2D Top-Down onde você combate hordas de monstros de tinta para devolver a luz e a cor a um mundo mergulhado na escuridão.
+> Ação / aventura 2D top-down: enfrente monstros de tinta e devolva luz e cor a um mundo mergulhado na escuridão.
 
----
-
-## 📖 Sobre o Projeto
-
-O mundo de **Cromaria** era mantido vivo por lanternas mágicas que espalhavam luz e cor por todas as regiões. No entanto, uma névoa sombria apagou essas lanternas e, da tinta que escorreu delas, nasceram criaturas que agora guardam cada área e mantêm o mundo na penumbra.
-
-Neste jogo, você assume o papel de um aventureiro que precisa enfrentar essas criaturas. O grande diferencial do combate está na estratégia rápida: **cada monstro possui uma cor específica e só pode ser derrotado por uma tinta da mesma cor**. Ao eliminar os inimigos e coletar suas orbes, você reativa os portais, reacende as lanternas e restaura a saturação e a vida de cada região.
+**Autores:** Brunno Santana Mota · Pettrus Bernardes Ornelas
+**Projeto acadêmico** · Engine: Unity 6 (`6000.5.7f1`) · Linguagem: C#
 
 ---
 
-## 🎮 Características e Mecânicas Principais
+## 1. Visão Geral
 
-* **Identidade Visual Dinâmica:** Forte contraste entre luz e sombra. Cada fase começa escura e dessaturada, ganhando cores vibrantes conforme o jogador avança e conclui os objetivos.
-* **Combate Cromático:** Ataques direcionados com base no último movimento do personagem. O jogador precisa alternar para a tinta da mesma cor do inimigo para conseguir feri-lo; tintas de outras cores não causam dano.
-* **Exploração e Progressão:** 
-  * Movimentação fluida em 4 direções (Cima, Baixo, Esquerda, Direita) com sistema de colisão.
-  * Inimigos com padrões de patrulha que causam dano por contato e dropam **1 Orbe** ao serem derrotados.
-  * **Sistema de Portais:** Cada fase possui um portal inicialmente desativado. Ele só é aberto quando **todas** as orbes dos monstros daquela fase são coletadas.
-* **Dificuldade Crescente:** Fases sequenciais com mapas progressivamente maiores e maior quantidade de inimigos.
+| | |
+| :--- | :--- |
+| **Gênero** | Ação / Aventura 2D Top-Down |
+| **Plataforma** | Desktop |
+| **Público-alvo** | Estudantes / jogadores casuais |
 
----
-
-## 🖥️ Interface e Estados do Jogo
-
-* **HUD (Interface de Usuário):**
-  * Barra/indicador de vida do jogador.
-  * Contador de orbes coletadas na fase atual (ex: `3/5`).
-  * Feedback visual do estado do portal (escuro/fechado vs. brilhante/aberto).
-* **Fluxo de Telas:** Menu Inicial $\rightarrow$ Gameplay $\rightarrow$ Transição de Fase $\rightarrow$ Game Over (com reinício rápido da fase atual).
-* **Feedback Sonoro:** Efeitos dedicados para ataques, derrota de inimigos, coleta de orbes e ativação do portal.
+**Proposta:** um aventureiro enfrenta hordas de monstros de tinta num mundo que perdeu a cor. **Cada monstro tem uma cor e só pode ser derrotado por uma tinta igual à sua**, o que transforma cada combate numa decisão rápida: qual cor usar agora? Ao vencer os monstros, o jogador reacende as lanternas de cada área e devolve luz e cor ao mundo.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 2. História e Tema
 
-*(Preencha esta seção com a engine e linguagens usadas no projeto, por exemplo:)*
-* **Engine:** [Unity / Godot / Pygame / Construct / Outra]
-* **Linguagem:** [C# / GDScript / Python / Outra]
-* **Arte & Áudio:** [Aseprite / Piskel / Audacity / Outra]
+O mundo de **Cromaria** era mantido vivo por lanternas que espalhavam luz e cor por todas as regiões. Uma névoa sombria apagou as lanternas e, da tinta que escorreu delas, nasceram monstros que agora guardam cada área e mantêm o mundo no escuro.
+
+**Tema visual:** contraste entre luz e sombra. Cada área começa escura e dessaturada e ganha cor quando sua lanterna é acesa.
 
 ---
 
-## 🚀 Como Executar o Projeto
+## 3. Mecânicas Principais
 
-*(Adapte os passos abaixo de acordo com a ferramenta utilizada para desenvolver o jogo)*
+### 3.1 Movimento do Jogador
+- Movimento livre em 4 direções (cima, baixo, esquerda, direita), sem diagonal.
+- Movimento contínuo enquanto a tecla estiver pressionada, com velocidade constante.
+- Colisão com paredes e obstáculos do mapa.
+- A última direção de movimento define a direção do ataque.
 
-1. Clone este repositório:
-   ```bash
-   git clone https://github.com/seu-usuario/cromaria.git
-   ```
-2. Abra a pasta do projeto na sua engine (ou instale as dependências necessárias).
-3. Execute a cena principal (`MainMenu` ou `Fase1`).
+### 3.2 Combate
+- O ataque (projétil de tinta) sai na direção do último movimento.
+- O jogador alterna entre três tintas: **Vermelho**, **Verde** e **Azul**.
+- Monstros possuem vida e só tomam dano de tinta **da mesma cor** que a deles. Tinta de outra cor não causa dano.
+- Valores de dano e cooldown são iniciais e serão ajustados no balanceamento.
+
+### 3.3 Inimigos
+- Cada fase possui uma quantidade fixa de monstros.
+- Comportamento básico:
+  - patrulha simples ou movimento aleatório;
+  - ao encostar no jogador, causa dano;
+  - ao morrer, desaparece do mapa e **dropa 1 orbe obrigatoriamente**.
+
+### 3.4 Orbes
+- Cada monstro dropa exatamente **1 orbe**.
+- Orbes ficam visíveis no chão após a morte do inimigo.
+- O jogador coleta automaticamente ao encostar.
+- Orbes coletadas são acumuladas na fase atual.
+
+### 3.5 Portal de Fase
+- Cada mapa possui **1 portal**, que inicia **desativado**.
+- Só é ativado quando **todas** as orbes da fase forem coletadas.
+- Ao colidir com o portal:
+  - orbes suficientes → carrega a próxima fase;
+  - orbes insuficientes → nada acontece.
+
+---
+
+## 4. Sistema de Fases
+
+**Estrutura de uma fase:**
+- Mapa fechado (paredes delimitando a área).
+- Quantidade definida de monstros.
+- Orbes necessárias = quantidade de monstros da fase.
+- Um portal posicionado em local fixo.
+
+**Progressão:** fases sequenciais com dificuldade crescente (mais inimigos, mapas maiores).
+
+---
+
+## 5. Interface do Usuário (HUD)
+- Vida do jogador.
+- Tinta selecionada.
+- Contador de orbes coletadas (ex.: `3 / 5`).
+- Indicação visual do portal: desativado = fechado / escuro; ativado = aberto / brilhante.
+
+---
+
+## 6. Estados do Jogo
+Menu inicial → Jogando → Fase concluída (transição) → Game Over (quando o jogador perde toda a vida).
+
+---
+
+## 7. Regras do Jogo
+- Não é possível avançar de fase sem coletar todas as orbes.
+- Cada monstro dropa apenas uma orbe.
+- Orbes não são carregadas entre fases.
+- O jogador reinicia a fase ao perder toda a vida.
+
+---
+
+## 8. Áudio
+- Som de ataque.
+- Som de inimigo sendo derrotado.
+- Som ao coletar orbe.
+- Som de ativação do portal.
 
 ---
 
 ## 🕹️ Controles
 
-*(Ajuste as teclas conforme a implementação do seu código)*
-
-| Ação | Tecla |
-| :--- | :--- |
-| **Mover** | `W`, `A`, `S`, `D` ou `Setas Direcionais` |
-| **Atacar** | `Espaço` ou `Clique Esquerdo` |
-| **Trocar Cor da Tinta** | `Q` / `E` ou `1`, `2`, `3` |
+| Ação | Teclado / Mouse | Controle |
+| :--- | :--- | :--- |
+| **Mover** | `W` `A` `S` `D` ou setas | Analógico esquerdo / D-pad |
+| **Atacar** | Clique esquerdo ou `Enter` | Botão oeste (X / □) |
+| **Trocar tinta** | `1` Vermelho · `2` Verde · `3` Azul | — |
 
 ---
 
-## 👥 Autores
+## 🚧 Status do Desenvolvimento
 
-Projeto desenvolvido como trabalho acadêmico por:
+| Sistema | Responsável | Status |
+| :--- | :--- | :--- |
+| Movimento, troca de tinta e ataque | Dev A (Pettrus) | ✅ Feito |
+| Vida do jogador, Game Over e reinício | Dev A (Pettrus) | ✅ Feito |
+| HUD (vida e tinta) | Dev A (Pettrus) | ✅ Feito |
+| Inimigo (cor, patrulha, dano, drop) | Dev B (Brunno) | 🔨 Script pronto, falta prefab/teste |
+| Orbes e contador `X / Y` | Dev B (Brunno) | ⏳ Pendente |
+| Portal e troca de fase | Dev B (Brunno) | ⏳ Pendente |
+| Menu, transição de fase e áudio | — | ⏳ Pendente |
 
-* **Brunno Santana Mota**
-* **Pettrus Bernardes Ornelas**
+---
+
+## 🗂️ Estrutura do Projeto
+
+```
+Assets/_Project/
+├── Prefabs/          Player, Projetil, Canvas (HUD)
+├── Scenes/           Test_DevA (cena de teste do player)
+└── Scripts/
+    ├── Shared/       InkColor + RegrasTinta (regra de cor)
+    ├── Player/       ControleJogador, Projetil, VidaJogador, HUDJogador
+    └── Enemy/        Inimigo
+```
+
+**Tags usadas:** `Player`, `Enemy`, `Projectile`, `Wall`, `Orb`, `Portal`.
+
+**Branches:** `main` (estável) · `dev-a` (player) · `dev-b` (inimigos, orbes, portal).
+
+---
+
+## 🚀 Como Executar
+
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/bsmsoma/Cromaria.git
+   ```
+2. Abra a pasta no **Unity Hub** com a versão `6000.5.7f1` (URP 2D, Input System).
+3. Abra a cena `Assets/_Project/Scenes/Test_DevA.unity` e aperte Play.
 
 ---
 
 ## 📄 Licença
 
-Este projeto foi desenvolvido para fins educacionais. Sinta-se à vontade para explorar o código!
+Projeto desenvolvido para fins educacionais.
