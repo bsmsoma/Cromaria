@@ -34,6 +34,8 @@ public class Inimigo : MonoBehaviour
     private float esperarAte;
     private bool morreu;
 
+    private Transform alvoPlayer;
+
     void Awake()
     {
         fisica = GetComponent<Rigidbody2D>();
@@ -58,6 +60,17 @@ public class Inimigo : MonoBehaviour
         vidaAtual = vidaMaxima;
         AplicarCor();
         MontarRota();
+
+        GameObject jogador = GameObject.FindWithTag("Player");
+
+        if (jogador != null)
+        {
+            alvoPlayer = jogador.transform;
+        }
+        else
+        {
+            Debug.LogWarning($"Inimigo '{name}' não encontrou nenhum objeto com a tag Player.");
+        }
     }
 
     void OnValidate()
@@ -101,18 +114,11 @@ public class Inimigo : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (morreu || rota.Length == 0) return;
-        if (Time.time < esperarAte) return;
+        if (morreu) return;
+        if (alvoPlayer == null) return;
 
-        Vector2 alvo = rota[indiceAlvo];
-        Vector2 novaPosicao = Vector2.MoveTowards(fisica.position, alvo, velocidade * Time.fixedDeltaTime);
+        Vector2 novaPosicao = Vector2.MoveTowards(fisica.position, alvoPlayer.position, velocidade * Time.fixedDeltaTime);
         fisica.MovePosition(novaPosicao);
-
-        if (Vector2.Distance(novaPosicao, alvo) < 0.01f)
-        {
-            indiceAlvo = (indiceAlvo + 1) % rota.Length;
-            esperarAte = Time.time + esperaNosPontos;
-        }
     }
 
     void OnTriggerEnter2D(Collider2D outro)
