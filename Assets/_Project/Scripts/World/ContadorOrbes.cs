@@ -4,6 +4,8 @@ using TMPro;
 public class ContadorOrbes : MonoBehaviour
 {
     public static ContadorOrbes Instancia;
+    public AudioClip somColeta;
+    private AudioSource fonteAudio;
 
     public int orbesNecessarias = 5;
     public TextMeshProUGUI textoContador;
@@ -21,6 +23,7 @@ public class ContadorOrbes : MonoBehaviour
     void Awake()
     {
         Instancia = this;
+        fonteAudio = GetComponent<AudioSource>();
     }
 
     void Start()
@@ -32,6 +35,11 @@ public class ContadorOrbes : MonoBehaviour
     {
         orbesColetadas++;
         AtualizarTexto();
+        
+        if (fonteAudio != null && somColeta != null)
+        {
+            fonteAudio.PlayOneShot(somColeta);
+        }
     }
 
     void AtualizarTexto()
