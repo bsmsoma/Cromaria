@@ -290,7 +290,7 @@ Transform:
   m_GameObject: {fileID: 294159703}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.81, y: -2.12, z: 0}
+  m_LocalPosition: {x: 8, y: -2.08, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1096,7 +1096,7 @@ Transform:
   m_GameObject: {fileID: 1714754862}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.95123, y: -0.38157, z: 0}
+  m_LocalPosition: {x: -8.69, y: -2.08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1133,7 +1133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContadorOrbes
   somColeta: {fileID: 8300000, guid: f88007fb5d1a342419fa448f303204e6, type: 3}
-  orbesNecessarias: 1
+  orbesNecessarias: 5
   textoContador: {fileID: 970056470}
 --- !u!4 &1827262823
 Transform:
@@ -1322,11 +1322,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3731258222303155489, guid: 0c188f56043e15d41b96f123f00d7be0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.65
+      value: -26
       objectReference: {fileID: 0}
     - target: {fileID: 3731258222303155489, guid: 0c188f56043e15d41b96f123f00d7be0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.08
+      value: -2.08
       objectReference: {fileID: 0}
     - target: {fileID: 3731258222303155489, guid: 0c188f56043e15d41b96f123f00d7be0, type: 3}
       propertyPath: m_LocalPosition.z

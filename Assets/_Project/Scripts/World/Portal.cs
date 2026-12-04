@@ -6,6 +6,7 @@ public class Portal : MonoBehaviour
     public string proximaCena;
     public Color corInativo = new Color(0.3f, 0.3f, 0.3f, 1f);
     public Color corAtivo = Color.white;
+    public AudioClip somAtivacao;
 
     private bool ativo = false;
     private SpriteRenderer spriteRenderer;
@@ -38,6 +39,11 @@ public class Portal : MonoBehaviour
         if (ativo)
         {
             spriteRenderer.color = corAtivo;
+
+            if (somAtivacao != null && Camera.main != null)
+            {
+                AudioSource.PlayClipAtPoint(somAtivacao, Camera.main.transform.position);
+            }
         }
         else
         {

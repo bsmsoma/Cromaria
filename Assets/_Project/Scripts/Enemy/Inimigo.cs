@@ -24,6 +24,9 @@ public class Inimigo : MonoBehaviour
     [Header("Drop")]
     public GameObject orbePrefab;
 
+    [Header("Audio")]
+    public AudioClip somMorte;
+
     [Header("Feedback")]
     public float duracaoPiscar = 0.1f;
 
@@ -170,6 +173,11 @@ public class Inimigo : MonoBehaviour
         if (orbePrefab != null)
         {
             Instantiate(orbePrefab, transform.position, Quaternion.identity);
+        }
+
+        if (somMorte != null && Camera.main != null)
+        {
+            AudioSource.PlayClipAtPoint(somMorte, Camera.main.transform.position);
         }
 
         Destroy(gameObject);

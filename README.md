@@ -42,9 +42,10 @@ O mundo de **Cromaria** era mantido vivo por lanternas que espalhavam luz e cor 
 - Valores de dano e cooldown são iniciais e serão ajustados no balanceamento.
 
 ### 3.3 Inimigos
-- Cada fase possui uma quantidade fixa de monstros.
+- Os monstros **surgem continuamente** em pontos aleatórios do mapa, fora da visão do jogador, até um limite de monstros vivos ao mesmo tempo (definido por fase). O surgimento para quando o jogador coleta todas as orbes da fase.
+- Cada monstro nasce com uma cor aleatória (Vermelho, Verde ou Azul).
 - Comportamento básico:
-  - patrulha simples ou movimento aleatório;
+  - persegue o jogador diretamente;
   - ao encostar no jogador, causa dano;
   - ao morrer, desaparece do mapa e **dropa 1 orbe obrigatoriamente**.
 
@@ -66,12 +67,12 @@ O mundo de **Cromaria** era mantido vivo por lanternas que espalhavam luz e cor 
 ## 4. Sistema de Fases
 
 **Estrutura de uma fase:**
-- Mapa fechado (paredes delimitando a área).
-- Quantidade definida de monstros.
-- Orbes necessárias = quantidade de monstros da fase.
+- Mapa fechado (paredes delimitando a área), que pode ser maior que a tela, com a câmera acompanhando o jogador.
+- Quantidade de orbes necessária definida por fase (Fase 1: 5 orbes; Fase 2: 7 orbes).
+- Limite de monstros vivos e intervalo de surgimento definidos por fase.
 - Um portal posicionado em local fixo.
 
-**Progressão:** fases sequenciais com dificuldade crescente (mais inimigos, mapas maiores).
+**Progressão:** fases sequenciais com dificuldade crescente (mais orbes, mais monstros simultâneos, surgimento mais rápido, mapas maiores e com obstáculos).
 
 ---
 
@@ -91,6 +92,7 @@ Menu inicial → Jogando → Fase concluída (transição) → Game Over (quando
 ## 7. Regras do Jogo
 - Não é possível avançar de fase sem coletar todas as orbes.
 - Cada monstro dropa apenas uma orbe.
+- Os monstros continuam surgindo até que todas as orbes da fase sejam coletadas.
 - Orbes não são carregadas entre fases.
 - O jogador reinicia a fase ao perder toda a vida.
 
@@ -121,10 +123,13 @@ Menu inicial → Jogando → Fase concluída (transição) → Game Over (quando
 | Movimento, troca de tinta e ataque | Dev A (Pettrus) | ✅ Feito |
 | Vida do jogador, Game Over e reinício | Dev A (Pettrus) | ✅ Feito |
 | HUD (vida e tinta) | Dev A (Pettrus) | ✅ Feito |
-| Inimigo (cor, patrulha, dano, drop) | Dev B (Brunno) | 🔨 Script pronto, falta prefab/teste |
-| Orbes e contador `X / Y` | Dev B (Brunno) | ⏳ Pendente |
-| Portal e troca de fase | Dev B (Brunno) | ⏳ Pendente |
-| Menu, transição de fase e áudio | — | ⏳ Pendente |
+| Inimigo (cor, perseguição, dano, drop) e spawner contínuo | Dev B (Brunno) | ✅ Feito |
+| Orbes e contador `X / Y` | Dev B (Brunno) | ✅ Feito |
+| Portal e troca de fase | Dev B (Brunno) | ✅ Feito |
+| Fases 1 e 2 (arena com paredes), câmera e menu inicial | Dev B (Brunno) | ✅ Feito |
+| Efeito do mundo ganhando cor | Dev B (Brunno) | ✅ Feito |
+| Áudio (coleta, ataque, morte, portal) | Dev A / Dev B | 🔨 Parcial |
+| Transição de fase concluída | — | ⏳ Pendente |
 
 ---
 
@@ -132,12 +137,15 @@ Menu inicial → Jogando → Fase concluída (transição) → Game Over (quando
 
 ```
 Assets/_Project/
-├── Prefabs/          Player, Projetil, Canvas (HUD)
-├── Scenes/           Test_DevA (cena de teste do player)
+├── Audio/            Efeitos sonoros
+├── Prefabs/          Player, Projetil, Canvas (HUD), Monstro, Orbe, Parede
+├── Scenes/           Menu, Fase1, Fase2 (e Test_DevA, cena de teste do player)
 └── Scripts/
     ├── Shared/       InkColor + RegrasTinta (regra de cor)
     ├── Player/       ControleJogador, Projetil, VidaJogador, HUDJogador
-    └── Enemy/        Inimigo
+    ├── Enemy/        Inimigo
+    └── World/        SpawnerMonstros, Orbe, ContadorOrbes, Portal,
+                      EfeitoCorMundo, CameraSegue, MenuInicial
 ```
 
 **Tags usadas:** `Player`, `Enemy`, `Projectile`, `Wall`, `Orb`, `Portal`.
@@ -153,7 +161,8 @@ Assets/_Project/
    git clone https://github.com/bsmsoma/Cromaria.git
    ```
 2. Abra a pasta no **Unity Hub** com a versão `6000.5.7f1` (URP 2D, Input System).
-3. Abra a cena `Assets/_Project/Scenes/Test_DevA.unity` e aperte Play.
+3. Abra a cena `Assets/_Project/Scenes/Menu.unity` e aperte Play (fluxo completo: Menu, Fase 1, Fase 2).
+4. Análise de design (MDA): veja [`docs/MDA.md`](docs/MDA.md).
 
 ---
 
