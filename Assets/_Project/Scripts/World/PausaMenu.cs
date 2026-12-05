@@ -96,13 +96,23 @@ public class PausaMenu : MonoBehaviour
 
         // Painel escuro: o texto branco fica legível
         Image painel = CriarImagem("Painel", raiz.transform, new Color(0.10f, 0.10f, 0.14f, 0.97f));
-        ((RectTransform)painel.transform).sizeDelta = new Vector2(640, 640);
+        ((RectTransform)painel.transform).sizeDelta = new Vector2(640, 760);
 
-        CriarTexto("Titulo", painel.transform, "PAUSA", 72, new Vector2(0, 230), new Vector2(560, 100));
-        CriarBotao("BotaoContinuar", painel.transform, "Continuar", new Vector2(0, 90), Continuar);
-        CriarBotao("BotaoReiniciar", painel.transform, "Reiniciar Fase", new Vector2(0, -10), ReiniciarFase);
-        CriarBotao("BotaoMenu", painel.transform, "Menu Inicial", new Vector2(0, -110), IrMenuInicial);
-        CriarTexto("Dica", painel.transform, "Pressione ESC para continuar", 28, new Vector2(0, -250), new Vector2(560, 50));
+        CriarTexto("Titulo", painel.transform, "PAUSA", 72, new Vector2(0, 320), new Vector2(560, 100));
+
+        // Instruções dos controles (amarelo para destacar no fundo escuro)
+        TextMeshProUGUI instrucoes = CriarTexto("Instrucoes", painel.transform,
+            "Movimento: W A S D ou setas\n" +
+            "Atirar: clique esquerdo do mouse\n" +
+            "Trocar tinta: 1 Vermelho, 2 Verde, 3 Azul\n" +
+            "Pausar: ESC",
+            30, new Vector2(0, 130), new Vector2(580, 260));
+        instrucoes.color = new Color(1f, 0.92f, 0.4f, 1f);
+
+        CriarBotao("BotaoContinuar", painel.transform, "Continuar", new Vector2(0, -40), Continuar);
+        CriarBotao("BotaoReiniciar", painel.transform, "Reiniciar Fase", new Vector2(0, -140), ReiniciarFase);
+        CriarBotao("BotaoMenu", painel.transform, "Menu Inicial", new Vector2(0, -240), IrMenuInicial);
+        CriarTexto("Dica", painel.transform, "Pressione ESC para continuar", 26, new Vector2(0, -340), new Vector2(560, 50));
 
         GarantirEventSystem();
     }
