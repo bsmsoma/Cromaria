@@ -18,15 +18,25 @@ public class VidaJogador : MonoBehaviour
 
     void Awake()
     {
-        // Se esqueceu de arrastar no Inspector, procura automaticamente
+        // Se esqueceu de arrastar no Inspector, procura o painel pelo nome em toda a cena.
+        // (Não usar FindFirstObjectByType<Canvas>: a cena tem mais de um Canvas e o errado podia ser pego.)
         if (painelGameOver == null)
         {
-            Canvas canvas = FindFirstObjectByType<Canvas>();
-            if (canvas != null)
+            Transform[] todos = FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (Transform t in todos)
             {
-                Transform t = canvas.transform.Find("PainelGameOver");
-                if (t != null) painelGameOver = t.gameObject;
+                if (t.name == "PainelGameOver")
+                {
+                    painelGameOver = t.gameObject;
+                    break;
+                }
             }
+        }
+
+        // Começa escondido, já no Awake, para não aparecer nem por um frame
+        if (painelGameOver != null)
+        {
+            painelGameOver.SetActive(false);
         }
     }
 

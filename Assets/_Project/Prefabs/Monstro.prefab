@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: -3897703315478121887, guid: 112cfcc1aaa71ce4faaa23465fe0143d, type: 3}
   m_Color: {r: 0.95, g: 0.25, b: 0.25, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -187,4 +187,5 @@ MonoBehaviour:
   velocidade: 1.5
   esperaNosPontos: 0.5
   orbePrefab: {fileID: 932478878539587927, guid: 743a7e1c127b8b549b4e0cee964f27fc, type: 3}
+  somMorte: {fileID: 0}
   duracaoPiscar: 0.1

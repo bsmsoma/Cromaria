@@ -175,6 +175,7 @@ MonoBehaviour:
   proximaCena: Fase2
   corInativo: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   corAtivo: {r: 1, g: 1, b: 1, a: 1}
+  somAtivacao: {fileID: 0}
 --- !u!61 &294159705
 BoxCollider2D:
   m_ObjectHideFlags: 0
